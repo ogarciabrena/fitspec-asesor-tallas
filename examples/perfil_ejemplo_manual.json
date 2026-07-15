@@ -1,0 +1,22 @@
+{
+  "usuario_id": "usr_manual_001",
+  "metodo_captura": "manual_cinta",
+  "medidas_cm": {
+    "estatura": 175,
+    "cuello": 38,
+    "hombros_ancho": 46,
+    "pecho_contorno": 95,
+    "cintura_contorno": 82,
+    "cadera_contorno": 98,
+    "largo_pierna": 105,
+    "largo_pie": 27,
+    "circunferencia_cabeza": 57.5
+  },
+  "tipo_cuerpo_estimado": "rectangular",
+  "particularidades": [],
+  "preferencia_ajuste": "regular",
+  "prompt_estilo": "busco outfit aesthetic para verano y playa",
+  "consentimiento_foto": false,
+  "foto_procesada_localmente": true,
+  "foto_almacenada": false
+}

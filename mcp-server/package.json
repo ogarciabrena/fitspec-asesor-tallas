@@ -1,0 +1,8 @@
+{
+  "name": "fitspec-mcp-server",
+  "version": "0.0.1",
+  "description": "STUB Fase 2 — servidor MCP para exponer buscar_prendas a Claude y otros agentes. No implementado todavía; ver docs/ROADMAP.md.",
+  "main": "server.js",
+  "license": "MIT",
+  "private": true
+}

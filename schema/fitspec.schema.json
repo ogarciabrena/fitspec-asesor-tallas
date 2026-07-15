@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ogarciabrena/fitspec-asesor-tallas/schema/fitspec.schema.json",
+  "title": "FitSpec — Prenda",
+  "description": "Medidas reales de una prenda por talla, en centímetros. Es la unidad básica del inventario de la tienda.",
+  "type": "object",
+  "required": [
+    "id_prenda",
+    "nombre",
+    "categoria",
+    "estilo_tags",
+    "precio_mxn",
+    "tallas",
+    "stock",
+    "elasticidad_textil"
+  ],
+  "properties": {
+    "id_prenda": {
+      "type": "string",
+      "description": "Identificador único dentro de la tienda, ej. sweater_091",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "nombre": { "type": "string", "minLength": 1 },
+    "categoria": {
+      "type": "string",
+      "enum": ["superior_torso", "inferior", "cabeza", "calzado"],
+      "description": "Determina qué set de medidas aplica y qué umbrales de holgura usa el motor."
+    },
+    "estilo_tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+      "minItems": 1,
+      "description": "Tags de estilo y corte en minúsculas: aesthetic, verano, playa, invierno, casual, formal, vaquero, sol, oversized, slim_fit, regular_fit, corte_a, raglan, crop, largo_extra, manga_extra, artesanal…"
+    },
+    "colores_disponibles": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "precio_mxn": { "type": "number", "minimum": 0 },
+    "imagen_png_url": {
+      "type": "string",
+      "description": "PNG plano de la prenda (fondo transparente idealmente), usado por el prototipo."
+    },
+    "specs_tela": {
+      "type": "string",
+      "description": "Composición y sensación del textil, en texto libre para mostrar al cliente."
+    },
+    "tallas": {
+      "type": "object",
+      "description": "Mapa talla -> medidas en cm. Las claves son etiquetas libres de la tienda (S/M/L, 28/30/32, 57/58.5/60…).",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/medidas_talla" }
+    },
+    "stock": {
+      "type": "object",
+      "description": "Mapa talla -> unidades disponibles. Debe usar las mismas claves que `tallas`.",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "elasticidad_textil": {
+      "type": "string",
+      "enum": ["baja", "media", "alta"],
+      "description": "Define cuánta holgura negativa tolera la prenda antes de considerarse que no entra (ver docs/FITSPEC_SCHEMA.md)."
+    },
+    "liga_carrito": {
+      "type": "string",
+      "description": "URL al carrito/tienda en línea, o link de WhatsApp del vendedor."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "categoria": { "const": "superior_torso" } } },
+      "then": {
+        "properties": {
+          "tallas": {
+            "additionalProperties": { "required": ["pecho_contorno_cm"] }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "categoria": { "const": "inferior" } } },
+      "then": {
+        "properties": {
+          "tallas": {
+            "additionalProperties": { "required": ["cintura_cm", "cadera_cm"] }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "categoria": { "const": "cabeza" } } },
+      "then": {
+        "properties": {
+          "tallas": {
+            "additionalProperties": { "required": ["circunferencia_cabeza_cm"] }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "categoria": { "const": "calzado" } } },
+      "then": {
+        "properties": {
+          "tallas": {
+            "additionalProperties": { "required": ["largo_plantilla_cm"] }
+          }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "medidas_talla": {
+      "type": "object",
+      "description": "Medidas en cm de una talla concreta. Los campos requeridos dependen de la categoría de la prenda.",
+      "properties": {
+        "ancho_hombros_cm": { "type": "number", "minimum": 0 },
+        "pecho_contorno_cm": { "type": "number", "minimum": 0 },
+        "largo_manga_cm": { "type": "number", "minimum": 0 },
+        "largo_total_cm": { "type": "number", "minimum": 0 },
+        "cintura_cm": { "type": "number", "minimum": 0 },
+        "cadera_cm": { "type": "number", "minimum": 0 },
+        "largo_entrepierna_cm": { "type": "number", "minimum": 0 },
+        "circunferencia_cabeza_cm": { "type": "number", "minimum": 0 },
+        "ala_ancho_cm": { "type": "number", "minimum": 0 },
+        "largo_plantilla_cm": { "type": "number", "minimum": 0 },
+        "ancho_plantilla_cm": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

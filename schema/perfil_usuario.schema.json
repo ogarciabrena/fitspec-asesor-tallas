@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ogarciabrena/fitspec-asesor-tallas/schema/perfil_usuario.schema.json",
+  "title": "FitSpec — Perfil corporal del usuario",
+  "description": "Perfil corporal capturado por cualquiera de los tres métodos. La salida es idéntica sin importar el método, para que el motor sea agnóstico a la captura. REGLA DE PRIVACIDAD: si el método usa foto, la foto se procesa en el navegador (MediaPipe Pose) y NUNCA se sube ni se persiste; solo viajan las medidas_cm derivadas.",
+  "type": "object",
+  "required": ["metodo_captura", "medidas_cm"],
+  "properties": {
+    "usuario_id": {
+      "type": "string",
+      "description": "Identificador opcional (sesión anónima o cliente registrado)."
+    },
+    "metodo_captura": {
+      "type": "string",
+      "enum": ["manual_cinta", "hibrido_foto", "escaner_pose"],
+      "description": "manual_cinta: el usuario teclea sus medidas. hibrido_foto: medidas base manuales + foto procesada localmente para refinar. escaner_pose: MediaPipe Pose en el navegador estima proporciones a partir de la cámara."
+    },
+    "medidas_cm": {
+      "type": "object",
+      "description": "Todas en centímetros. Solo pecho_contorno es indispensable para prendas superiores; el resto habilita más categorías.",
+      "properties": {
+        "estatura": { "type": "number", "minimum": 50, "maximum": 250 },
+        "cuello": { "type": "number", "minimum": 20, "maximum": 70 },
+        "hombros_ancho": { "type": "number", "minimum": 25, "maximum": 70 },
+        "pecho_contorno": { "type": "number", "minimum": 50, "maximum": 200 },
+        "cintura_contorno": { "type": "number", "minimum": 40, "maximum": 200 },
+        "cadera_contorno": { "type": "number", "minimum": 50, "maximum": 200 },
+        "largo_pierna": { "type": "number", "minimum": 40, "maximum": 140 },
+        "largo_pie": { "type": "number", "minimum": 15, "maximum": 40 },
+        "circunferencia_cabeza": { "type": "number", "minimum": 45, "maximum": 70 }
+      },
+      "additionalProperties": false
+    },
+    "tipo_cuerpo_estimado": {
+      "type": "string",
+      "enum": ["rectangular", "reloj_arena", "triangulo", "triangulo_invertido", "ovalo"]
+    },
+    "particularidades": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "hombros_caidos",
+          "hombros_anchos",
+          "cintura_ancha",
+          "cadera_amplia",
+          "torso_largo",
+          "brazos_largos"
+        ]
+      },
+      "description": "Alimentan la tabla de reglas del recomendador (penaliza/prioriza tags de corte)."
+    },
+    "preferencia_ajuste": {
+      "type": "string",
+      "enum": ["ajustado", "regular", "holgado"],
+      "default": "regular"
+    },
+    "prompt_estilo": {
+      "type": "string",
+      "description": "Texto libre del usuario, ej. 'busco outfit aesthetic para verano y playa'."
+    },
+    "consentimiento_foto": {
+      "type": "boolean",
+      "description": "true solo si el usuario aceptó usar la cámara. Irrelevante en manual_cinta."
+    },
+    "foto_procesada_localmente": {
+      "type": "boolean",
+      "description": "Debe ser true siempre que hubo foto: el procesamiento ocurre en el dispositivo del usuario."
+    },
+    "foto_almacenada": {
+      "type": "boolean",
+      "const": false,
+      "description": "Invariante del sistema: la foto jamás se almacena. Se fija en false por schema."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "metodo_captura": { "enum": ["hibrido_foto", "escaner_pose"] }
+        }
+      },
+      "then": {
+        "required": ["consentimiento_foto", "foto_procesada_localmente", "foto_almacenada"],
+        "properties": {
+          "consentimiento_foto": { "const": true },
+          "foto_procesada_localmente": { "const": true }
+        }
+      }
+    }
+  ]
+}

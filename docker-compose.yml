@@ -1,0 +1,13 @@
+services:
+  fitspec-api:
+    build: .
+    container_name: fitspec-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+    # Si se despliega en el Oracle VPS con Coolify + Traefik, Coolify agrega
+    # las labels de Traefik automáticamente al importar este compose — no hace
+    # falta escribirlas a mano.

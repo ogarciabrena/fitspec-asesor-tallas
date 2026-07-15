@@ -1,0 +1,22 @@
+{
+  "usuario_id": "usr_precision_003",
+  "metodo_captura": "escaner_pose",
+  "medidas_cm": {
+    "estatura": 182,
+    "cuello": 40,
+    "hombros_ancho": 49,
+    "pecho_contorno": 104,
+    "cintura_contorno": 90,
+    "cadera_contorno": 104,
+    "largo_pierna": 110,
+    "largo_pie": 28,
+    "circunferencia_cabeza": 59
+  },
+  "tipo_cuerpo_estimado": "triangulo_invertido",
+  "particularidades": ["hombros_anchos", "brazos_largos"],
+  "preferencia_ajuste": "ajustado",
+  "prompt_estilo": "sombrero vaquero para el sol y algo casual",
+  "consentimiento_foto": true,
+  "foto_procesada_localmente": true,
+  "foto_almacenada": false
+}

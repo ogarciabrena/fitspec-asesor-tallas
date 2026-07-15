@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitSpec — Asesor de Tallas IA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FitSpec · Asesor de Tallas</h1>
+    <p class="subtitle">Tu talla exacta según medidas reales de cada prenda — sin fotos, sin adivinar.</p>
+  </header>
+
+  <main>
+    <section class="panel" id="panel-perfil">
+      <h2>1. Tus medidas (cinta métrica, en cm)</h2>
+      <form id="form-perfil">
+        <div class="grid-medidas">
+          <label>Estatura <input type="number" name="estatura" min="50" max="250" step="0.5" value="175"></label>
+          <label>Pecho (contorno) <input type="number" name="pecho_contorno" min="50" max="200" step="0.5" value="95" required></label>
+          <label>Cintura (contorno) <input type="number" name="cintura_contorno" min="40" max="200" step="0.5" value="82"></label>
+          <label>Cadera (contorno) <input type="number" name="cadera_contorno" min="50" max="200" step="0.5" value="98"></label>
+          <label>Hombros (ancho) <input type="number" name="hombros_ancho" min="25" max="70" step="0.5" value="46"></label>
+          <label>Largo de pie <input type="number" name="largo_pie" min="15" max="40" step="0.5" value="27"></label>
+          <label>Cabeza (circunf.) <input type="number" name="circunferencia_cabeza" min="45" max="70" step="0.5" value="57.5"></label>
+        </div>
+
+        <div class="fila-opciones">
+          <label>Prefiero el ajuste
+            <select name="preferencia_ajuste">
+              <option value="ajustado">Ajustado</option>
+              <option value="regular" selected>Regular</option>
+              <option value="holgado">Holgado</option>
+            </select>
+          </label>
+
+          <fieldset class="particularidades">
+            <legend>Particularidades (opcional)</legend>
+            <label><input type="checkbox" name="particularidades" value="hombros_caidos"> Hombros caídos</label>
+            <label><input type="checkbox" name="particularidades" value="hombros_anchos"> Hombros anchos</label>
+            <label><input type="checkbox" name="particularidades" value="cintura_ancha"> Cintura ancha</label>
+            <label><input type="checkbox" name="particularidades" value="cadera_amplia"> Cadera amplia</label>
+            <label><input type="checkbox" name="particularidades" value="torso_largo"> Torso largo</label>
+            <label><input type="checkbox" name="particularidades" value="brazos_largos"> Brazos largos</label>
+          </fieldset>
+        </div>
+
+        <h2>2. ¿Qué estilo buscas?</h2>
+        <input type="text" name="prompt_estilo" id="prompt-estilo" class="prompt-estilo"
+               placeholder="ej. busco algo aesthetic para playa y verano"
+               value="busco outfit aesthetic para verano y playa">
+
+        <button type="submit" id="btn-buscar">Buscar outfit</button>
+      </form>
+      <p class="nota-privacidad">🔒 Este modo no usa cámara ni fotos. Solo se envían tus medidas en cm.</p>
+    </section>
+
+    <section class="panel" id="panel-resultados">
+      <h2>Recomendaciones</h2>
+      <div id="estado" class="estado">Llena tus medidas y presiona «Buscar outfit».</div>
+      <div id="resultados" class="tarjetas"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>FitSpec MVP · overlay 2D por medidas, sin render 3D · OGB Consulting</p>
+  </footer>
+
+  <script>
+    // Cambiar esta línea es lo único necesario para apuntar a local, VPS
+    // (ej. https://fitspec-api.tudominio.com) o cualquier otro despliegue.
+    const API_BASE_URL = "http://localhost:3000";
+
+    const form = document.getElementById("form-perfil");
+    const estadoEl = document.getElementById("estado");
+    const resultadosEl = document.getElementById("resultados");
+    const btnBuscar = document.getElementById("btn-buscar");
+
+    const ETIQUETA_HOLGURA = {
+      ajustado: { texto: "Ajustado", clase: "holgura-ajustado" },
+      regular: { texto: "Regular", clase: "holgura-regular" },
+      holgado: { texto: "Holgado", clase: "holgura-holgado" },
+    };
+
+    function leerPerfil() {
+      const datos = new FormData(form);
+      const medidas = {};
+      for (const campo of ["estatura", "pecho_contorno", "cintura_contorno", "cadera_contorno", "hombros_ancho", "largo_pie", "circunferencia_cabeza"]) {
+        const valor = parseFloat(datos.get(campo));
+        if (!Number.isNaN(valor)) medidas[campo] = valor;
+      }
+      return {
+        metodo_captura: "manual_cinta",
+        medidas_cm: medidas,
+        particularidades: datos.getAll("particularidades"),
+        preferencia_ajuste: datos.get("preferencia_ajuste"),
+        consentimiento_foto: false,
+        foto_procesada_localmente: true,
+        foto_almacenada: false,
+      };
+    }
+
+    function tarjeta(rec) {
+      const holgura = ETIQUETA_HOLGURA[rec.categoria_holgura] || ETIQUETA_HOLGURA.regular;
+      const colores = (rec.colores_disponibles || []).map(c => c.replace(/_/g, " ")).join(", ");
+      const razones = (rec.razones || []).map(r => `<li>${r}</li>`).join("");
+      return `
+        <article class="tarjeta">
+          <div class="tarjeta-imagen">
+            <img src="${rec.imagen_png_url}" alt="${rec.nombre}"
+                 onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'sin-imagen',textContent:'👕'}))">
+          </div>
+          <div class="tarjeta-info">
+            <h3>${rec.nombre}</h3>
+            <p class="precio">$${Number(rec.precio_mxn).toFixed(2)} MXN</p>
+            <p class="talla">Talla sugerida: <strong>${rec.talla_recomendada}</strong>
+              <span class="badge ${holgura.clase}">${holgura.texto} (${rec.holgura_cm > 0 ? "+" : ""}${rec.holgura_cm} cm)</span>
+            </p>
+            <p class="colores">Colores: ${colores || "—"}</p>
+            <p class="tela">${rec.specs_tela || ""}</p>
+            <details>
+              <summary>¿Por qué esta recomendación?</summary>
+              <ul>${razones}</ul>
+            </details>
+          </div>
+        </article>`;
+    }
+
+    form.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      btnBuscar.disabled = true;
+      estadoEl.textContent = "Buscando en el inventario…";
+      resultadosEl.innerHTML = "";
+
+      try {
+        const respuesta = await fetch(`${API_BASE_URL}/api/recomendar`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            perfil_usuario: leerPerfil(),
+            prompt_estilo: document.getElementById("prompt-estilo").value,
+          }),
+        });
+
+        if (!respuesta.ok) {
+          const cuerpo = await respuesta.json().catch(() => ({}));
+          throw new Error(cuerpo.error || `La API respondió ${respuesta.status}`);
+        }
+
+        const datos = await respuesta.json();
+        if (datos.recomendaciones.length === 0) {
+          estadoEl.textContent = "Ninguna prenda del inventario tiene una talla viable con stock para tu perfil.";
+          return;
+        }
+
+        const tags = datos.tags_detectados.length ? ` · estilo detectado: ${datos.tags_detectados.join(", ")}` : "";
+        estadoEl.textContent = `${datos.recomendaciones.length} de ${datos.total_evaluadas} prendas recomendadas${tags}`;
+        resultadosEl.innerHTML = datos.recomendaciones.map(tarjeta).join("");
+      } catch (err) {
+        estadoEl.textContent = `Error: ${err.message}. ¿Está corriendo la API en ${API_BASE_URL}?`;
+      } finally {
+        btnBuscar.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

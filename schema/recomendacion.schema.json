@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ogarciabrena/fitspec-asesor-tallas/schema/recomendacion.schema.json",
+  "title": "FitSpec — Respuesta del motor de recomendación",
+  "description": "Salida de POST /api/recomendar: prendas ordenadas por mejor match (score descendente).",
+  "type": "object",
+  "required": ["prompt_estilo", "tags_detectados", "total_evaluadas", "total_viables", "recomendaciones"],
+  "properties": {
+    "prompt_estilo": { "type": "string" },
+    "tags_detectados": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tags canónicos extraídos del prompt (Fase 1: keywords + sinónimos, sin LLM)."
+    },
+    "tags_excluidos": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tags negados en el prompt ('que no se vea pegado' excluye slim_fit); las prendas que los tienen se penalizan."
+    },
+    "total_evaluadas": { "type": "integer", "minimum": 0 },
+    "total_viables": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Prendas con al menos una talla con stock que sí le queda al usuario."
+    },
+    "recomendaciones": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/recomendacion" }
+    }
+  },
+  "definitions": {
+    "recomendacion": {
+      "type": "object",
+      "required": [
+        "id_prenda",
+        "nombre",
+        "categoria",
+        "talla_recomendada",
+        "holgura_cm",
+        "categoria_holgura",
+        "precio_mxn",
+        "score"
+      ],
+      "properties": {
+        "id_prenda": { "type": "string" },
+        "nombre": { "type": "string" },
+        "categoria": {
+          "type": "string",
+          "enum": ["superior_torso", "inferior", "cabeza", "calzado"]
+        },
+        "talla_recomendada": { "type": "string" },
+        "holgura_cm": {
+          "type": "number",
+          "description": "Diferencia medida_prenda - medida_cuerpo en la medida principal de la categoría."
+        },
+        "categoria_holgura": {
+          "type": "string",
+          "enum": ["ajustado", "regular", "holgado"]
+        },
+        "stock_talla": { "type": "integer", "minimum": 1 },
+        "colores_disponibles": { "type": "array", "items": { "type": "string" } },
+        "precio_mxn": { "type": "number", "minimum": 0 },
+        "specs_tela": { "type": "string" },
+        "imagen_png_url": { "type": "string" },
+        "liga_carrito": { "type": "string" },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0.55 * puntaje_fit + 0.35 * puntaje_estilo ± ajustes por particularidades, acotado a [0, 1]."
+        },
+        "coincide_estilo": { "type": "boolean" },
+        "razones": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Explicaciones legibles del ranking, para mostrar al cliente o al vendedor."
+        }
+      }
+    }
+  }
+}

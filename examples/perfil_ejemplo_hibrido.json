@@ -1,0 +1,20 @@
+{
+  "usuario_id": "usr_hibrido_002",
+  "metodo_captura": "hibrido_foto",
+  "medidas_cm": {
+    "estatura": 168,
+    "hombros_ancho": 42,
+    "pecho_contorno": 92,
+    "cintura_contorno": 88,
+    "cadera_contorno": 102,
+    "largo_pierna": 98,
+    "largo_pie": 25
+  },
+  "tipo_cuerpo_estimado": "ovalo",
+  "particularidades": ["cintura_ancha"],
+  "preferencia_ajuste": "holgado",
+  "prompt_estilo": "algo fresco y casual para el calor, que no se vea pegado",
+  "consentimiento_foto": true,
+  "foto_procesada_localmente": true,
+  "foto_almacenada": false
+}

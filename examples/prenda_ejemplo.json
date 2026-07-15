@@ -1,0 +1,120 @@
+[
+  {
+    "id_prenda": "sweater_091",
+    "nombre": "Suéter Oversize Lino-Lana",
+    "categoria": "superior_torso",
+    "estilo_tags": ["aesthetic", "invierno", "oversized"],
+    "colores_disponibles": ["beige", "gris"],
+    "precio_mxn": 850.0,
+    "imagen_png_url": "https://tienda.com/assets/sweater_091_flat.png",
+    "specs_tela": "60% lana, 40% algodón. Corte holgado, textura suave.",
+    "tallas": {
+      "S": { "ancho_hombros_cm": 43, "pecho_contorno_cm": 96, "largo_manga_cm": 62, "largo_total_cm": 68 },
+      "M": { "ancho_hombros_cm": 46, "pecho_contorno_cm": 102, "largo_manga_cm": 64, "largo_total_cm": 72 },
+      "L": { "ancho_hombros_cm": 49, "pecho_contorno_cm": 110, "largo_manga_cm": 66, "largo_total_cm": 75 }
+    },
+    "stock": { "S": 2, "M": 5, "L": 1 },
+    "elasticidad_textil": "baja"
+  },
+  {
+    "id_prenda": "camisa_lino_014",
+    "nombre": "Camisa de Lino Manga Corta",
+    "categoria": "superior_torso",
+    "estilo_tags": ["aesthetic", "verano", "playa", "regular_fit"],
+    "colores_disponibles": ["blanco", "arena", "azul_cielo"],
+    "precio_mxn": 620.0,
+    "imagen_png_url": "https://tienda.com/assets/camisa_lino_014_flat.png",
+    "specs_tela": "100% lino. Fresco, transpirable, arruga natural.",
+    "tallas": {
+      "S": { "ancho_hombros_cm": 44, "pecho_contorno_cm": 100, "largo_manga_cm": 24, "largo_total_cm": 70 },
+      "M": { "ancho_hombros_cm": 47, "pecho_contorno_cm": 106, "largo_manga_cm": 25, "largo_total_cm": 73 },
+      "L": { "ancho_hombros_cm": 50, "pecho_contorno_cm": 112, "largo_manga_cm": 26, "largo_total_cm": 76 }
+    },
+    "stock": { "S": 3, "M": 4, "L": 2 },
+    "elasticidad_textil": "baja"
+  },
+  {
+    "id_prenda": "playera_oversize_023",
+    "nombre": "Playera Oversize Algodón Pesado",
+    "categoria": "superior_torso",
+    "estilo_tags": ["aesthetic", "casual", "verano", "oversized"],
+    "colores_disponibles": ["crudo", "negro", "verde_olivo"],
+    "precio_mxn": 380.0,
+    "imagen_png_url": "https://tienda.com/assets/playera_oversize_023_flat.png",
+    "specs_tela": "100% algodón 250 g/m². Caída pesada, cuello reforzado.",
+    "tallas": {
+      "M": { "ancho_hombros_cm": 50, "pecho_contorno_cm": 112, "largo_manga_cm": 22, "largo_total_cm": 74 },
+      "L": { "ancho_hombros_cm": 53, "pecho_contorno_cm": 118, "largo_manga_cm": 23, "largo_total_cm": 77 }
+    },
+    "stock": { "M": 6, "L": 4 },
+    "elasticidad_textil": "media"
+  },
+  {
+    "id_prenda": "pantalon_lino_007",
+    "nombre": "Pantalón de Lino Wide Leg",
+    "categoria": "inferior",
+    "estilo_tags": ["aesthetic", "verano", "playa", "oversized"],
+    "colores_disponibles": ["arena", "blanco"],
+    "precio_mxn": 780.0,
+    "imagen_png_url": "https://tienda.com/assets/pantalon_lino_007_flat.png",
+    "specs_tela": "55% lino, 45% viscosa. Pierna amplia, cintura con jareta.",
+    "tallas": {
+      "S": { "cintura_cm": 78, "cadera_cm": 104, "largo_entrepierna_cm": 74, "largo_total_cm": 100 },
+      "M": { "cintura_cm": 84, "cadera_cm": 110, "largo_entrepierna_cm": 76, "largo_total_cm": 102 },
+      "L": { "cintura_cm": 90, "cadera_cm": 116, "largo_entrepierna_cm": 78, "largo_total_cm": 104 }
+    },
+    "stock": { "S": 2, "M": 3, "L": 2 },
+    "elasticidad_textil": "media"
+  },
+  {
+    "id_prenda": "jeans_slim_030",
+    "nombre": "Jeans Slim Fit Stretch",
+    "categoria": "inferior",
+    "estilo_tags": ["casual", "slim_fit"],
+    "colores_disponibles": ["azul_oscuro", "negro"],
+    "precio_mxn": 690.0,
+    "imagen_png_url": "https://tienda.com/assets/jeans_slim_030_flat.png",
+    "specs_tela": "98% algodón, 2% elastano. Entallado, recuperación media.",
+    "tallas": {
+      "30": { "cintura_cm": 80, "cadera_cm": 96, "largo_entrepierna_cm": 78, "largo_total_cm": 104 },
+      "32": { "cintura_cm": 85, "cadera_cm": 101, "largo_entrepierna_cm": 79, "largo_total_cm": 105 },
+      "34": { "cintura_cm": 90, "cadera_cm": 106, "largo_entrepierna_cm": 80, "largo_total_cm": 106 }
+    },
+    "stock": { "30": 4, "32": 5, "34": 0 },
+    "elasticidad_textil": "alta"
+  },
+  {
+    "id_prenda": "sombrero_ksc_001",
+    "nombre": "Sombrero Vaquero estilo King San Charles",
+    "categoria": "cabeza",
+    "estilo_tags": ["vaquero", "sol", "verano", "artesanal"],
+    "colores_disponibles": ["natural", "café"],
+    "precio_mxn": 1450.0,
+    "imagen_png_url": "https://tienda.com/assets/sombrero_ksc_001_flat.png",
+    "specs_tela": "Palma fina tejida a mano, toquilla de piel. Ala ancha para sol.",
+    "tallas": {
+      "56": { "circunferencia_cabeza_cm": 56.5, "ala_ancho_cm": 10 },
+      "58": { "circunferencia_cabeza_cm": 58.5, "ala_ancho_cm": 10 },
+      "60": { "circunferencia_cabeza_cm": 60.5, "ala_ancho_cm": 10 }
+    },
+    "stock": { "56": 1, "58": 2, "60": 1 },
+    "elasticidad_textil": "baja"
+  },
+  {
+    "id_prenda": "huarache_012",
+    "nombre": "Huarache Artesanal de Piel",
+    "categoria": "calzado",
+    "estilo_tags": ["playa", "verano", "artesanal", "casual"],
+    "colores_disponibles": ["miel", "café_oscuro"],
+    "precio_mxn": 560.0,
+    "imagen_png_url": "https://tienda.com/assets/huarache_012_flat.png",
+    "specs_tela": "Piel curtida vegetal, suela de llanta reciclada. Se amolda con el uso.",
+    "tallas": {
+      "26": { "largo_plantilla_cm": 26.5, "ancho_plantilla_cm": 9.8 },
+      "27": { "largo_plantilla_cm": 27.5, "ancho_plantilla_cm": 10.1 },
+      "28": { "largo_plantilla_cm": 28.5, "ancho_plantilla_cm": 10.4 }
+    },
+    "stock": { "26": 3, "27": 2, "28": 2 },
+    "elasticidad_textil": "media"
+  }
+]
